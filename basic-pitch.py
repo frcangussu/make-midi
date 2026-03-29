@@ -187,6 +187,13 @@ def main():
     elif final_mid.exists():
         midi_to_play = final_mid
 
+    try:
+        target_dir = (midi_to_play.parent if midi_to_play is not None else out_dir)
+        if os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+            subprocess.Popen(["xdg-open", str(target_dir)])
+    except Exception:
+        pass
+
     # Perguntar se deseja tocar
     resp = input("Deseja tocar o MIDI com timidity? (s/N): ").strip().lower()
     if resp == "s":
